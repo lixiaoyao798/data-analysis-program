@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+output/
+generate_reference_character_video.py
+generate_truth_reveal_video.py
