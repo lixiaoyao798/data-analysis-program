@@ -1,0 +1,57 @@
+{
+  "title": "销售样例数据分析报告",
+  "data": "data_analysis_program/examples/sales_sample.csv",
+  "output": "output/sales_sample_report.html",
+  "analyses": [
+    {
+      "type": "profile"
+    },
+    {
+      "type": "missing"
+    },
+    {
+      "type": "aggregate",
+      "title": "按地区汇总销售额与利润",
+      "group_by": ["地区"],
+      "metrics": [
+        {
+          "column": "销售额",
+          "agg": "sum"
+        },
+        {
+          "column": "利润",
+          "agg": "sum"
+        }
+      ],
+      "sort_by": "sum_销售额",
+      "top_n": 20,
+      "chart": "bar"
+    },
+    {
+      "type": "aggregate",
+      "title": "按渠道汇总订单数",
+      "group_by": ["渠道"],
+      "metrics": [
+        {
+          "column": "订单数",
+          "agg": "sum"
+        }
+      ],
+      "sort_by": "sum_订单数",
+      "chart": "bar"
+    },
+    {
+      "type": "trend",
+      "title": "月度销售额趋势",
+      "date_column": "日期",
+      "value_column": "销售额",
+      "agg": "sum",
+      "freq": "月",
+      "chart": "line"
+    },
+    {
+      "type": "correlation",
+      "columns": ["销售额", "利润", "订单数", "客户数", "满意度"]
+    }
+  ]
+}
